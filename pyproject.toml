@@ -6,6 +6,7 @@ requires-python = ">=3.10"
 dependencies = [
     "playwright>=1.40",
     "pillow>=10",
+    "numpy>=1.26",  # scripts/fx (synth_sfx.py, images.py)
 ]
 
 [project.optional-dependencies]

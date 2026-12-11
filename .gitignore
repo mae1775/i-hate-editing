@@ -14,3 +14,7 @@ studio/
 # (index.json stores absolute local paths)
 assets/people/
 assets/icons/
+
+# node deps for scripts/fx/morph.py (npm install --prefix scripts/fx)
+scripts/fx/node_modules/
+scripts/fx/package-lock.json

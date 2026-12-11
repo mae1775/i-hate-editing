@@ -50,6 +50,9 @@ card, and where every sound lands. You say "punchier." It owns the numbers.
   previewed in Studio, composited under the captions
 - Hands back a package: master, platform crops, ranked thumbnails, post lines
 - Remembers corrections in `taste.md` so the tenth video is better than the first
+- Has an effects toolkit for when you ask for it: kinetic text, morphing shapes,
+  logo placement, stylised looks, punch-in zooms, clip transitions and
+  synthesised SFX (`scripts/fx/`, adapted from taga-edit by Doji Creates)
 - Runs transcription on your machine with `whisper.cpp`. No cloud STT key.
 
 Built for talking-head reels and YouTube explainers.

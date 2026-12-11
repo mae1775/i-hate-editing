@@ -49,13 +49,19 @@ Create `~/.cursor/skills` (or `~/.claude/skills`) first if it does not exist.
 
 ## Python environment
 
-Only needed for proof B-roll (page capture). Everything else is standard
-library plus ffmpeg.
+Only needed for proof B-roll (page capture) and the effects toolkit in
+`scripts/fx/` (numpy, pillow). Everything else is standard library plus ffmpeg.
 
 ```bash
 uv venv .venv
-uv pip install --python .venv playwright pillow
+uv pip install --python .venv playwright pillow numpy
 .venv/bin/playwright install chromium
+```
+
+Morphing shapes (`scripts/fx/morph.py`) also need their node packages, once:
+
+```bash
+npm install --prefix scripts/fx
 ```
 
 If your system Python refuses a direct `pip install` with an
