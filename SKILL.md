@@ -403,6 +403,31 @@ details and the reasons are in the rules files named.
 - **Cut:** transcribe the first 0.3s of every block on its own. A clipped false
   start ("com" before "link chahiye") hides at block heads.
 
+## Effects toolkit (`scripts/fx/`)
+
+Stand-alone FFmpeg passes adapted from taga-edit (MIT, Doji Creates; see
+`scripts/fx/NOTICE.md`). Use them when the user asks for one of these looks by
+name, or when a beat needs it and nothing in the main pipeline covers it. They
+are not a second pipeline: cutting, captions, music and voice stay with the
+steps above.
+
+| Script | What it does | Runs on |
+|---|---|---|
+| `join_clips.py plan\|render --folder <footage>` | Joins `CLIP 1`, `CLIP 2`, ... in natural order with a 0.2s zoom-through, flash or dip. Sound stays continuous. | Source clips the user wants played whole, before step 3 |
+| `look.py presets\|compare\|render` | Stylised looks (`cinematic`, `warm`, `cool`, `moody`, `vivid`, `bw`, ...) with per-parameter overrides. `grade.py` stays the lighting correction; this is for "make it moody". Always `compare` first. | `cut.mp4`, before compose |
+| `zoom.py suggest\|render` | Eased zooms from `[time, scale]` keys, plus a `"punch"` key for a fast punch-in with a slow zoom out. Rejects moves that are too fast. | `cut.mp4`, before compose |
+| `kinetic.py render <src> emphasis.json <dst>` | Big animated words: `pop`, `slam`, `box`, `type`, `slide`. Times from the studio transcript on the cut timeline. | `out/master.mp4`, before `music.py` |
+| `morph.py render <src> morph.json <dst>` | Shapes that morph: `circles_to_bars`, `bars_to_circles`, `circles_to_steps`, `circles_to_one`, `ring_burst`. Never invent numbers. Needs `npm install --prefix scripts/fx` once. | `out/master.mp4`, before `music.py` |
+| `images.py --folder <dir> list\|render` | Logo or picture in a safe corner. A black or white background is removed automatically. Images come only from the folder given (default `studio/assets/images`). | `out/master.mp4`, before `music.py` |
+| `synth_sfx.py render --emphasis ... --morph ...` | Synthesised SFX matched to the kinetic and morph files, about 7 dB under the voice. The fallback when there is no SFX library. | After kinetic and morph |
+
+Rules that still apply to everything here: nothing over the face
+(`rules/framing.md`), one thing at a time (`rules/motion.md`), and a sting that
+did not clip is not proof it is audible (`rules/sound.md`). Keep kinetic text
+and morphs off the frames where a card, scene or proof beat already owns the
+screen. `look.py` and `zoom.py` keep the duration, so every timestamp holds.
+Each script refuses to overwrite its output and prints `Saved: <path>`.
+
 ## Craft rules
 
 Read the relevant file before touching that part of the edit. Each rule states
